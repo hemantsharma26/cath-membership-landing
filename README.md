@@ -33,6 +33,10 @@ To change a price, edit `src/domain/membership.ts`. To change a voucher, edit `s
 - The passport photo, interests and update preferences are shown on the form but not sent with the enquiry.
 - Photos are Pexels stock (5086620, 5086616), not pictures of Hyatt Regency Delhi.
 
+## Deploy
+
+`render.yaml` describes a Render web service (Node 22, free plan). In Render choose New, then Blueprint, and select this repository. `npm start` listens on `$PORT`.
+
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) runs format check, lint, type-check, tests and a production build on every push to `main` and every pull request.
