@@ -2,6 +2,8 @@
 
 Next.js (App Router) and TypeScript. Content and prices come from the printed CATH membership form.
 
+> Unofficial demo built from the printed membership form. It is not published or endorsed by Hyatt Regency Delhi. Club At The Hyatt and Hyatt are trademarks of their owners.
+
 ## Run
 
 Node 20.9 or newer (`.nvmrc` pins 22).
