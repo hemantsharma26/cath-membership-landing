@@ -25,3 +25,16 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
+
+.names li {
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.names:hover li {
+  opacity: 0.55;
+}
+.names li:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}

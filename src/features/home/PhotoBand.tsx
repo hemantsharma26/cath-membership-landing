@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from './PhotoBand.module.css';
 
 export function PhotoBand() {
@@ -13,7 +14,9 @@ export function PhotoBand() {
         quality={90}
       />
       <div className={`container ${styles.caption}`}>
-        <p>Long lunches, late dinners and the people you want across the table.</p>
+        <Reveal variant="mask">
+          <p>Long lunches, late dinners and the people you want across the table.</p>
+        </Reveal>
       </div>
     </div>
   );

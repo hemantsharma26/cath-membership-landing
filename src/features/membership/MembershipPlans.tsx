@@ -2,6 +2,7 @@
 
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ButtonLink } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/Reveal';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { site } from '@/config/site';
 import { PLAN_COPY } from '@/content/plans';
@@ -22,47 +23,49 @@ export function MembershipPlans() {
         title="Choose your card."
         intro="Both cards carry the same dining discounts. Privilege adds a booklet of vouchers for cake, wine, a room night and more."
       />
-      <div className={styles.plans}>
-        {PLAN_IDS.map((id) => {
-          const { name, price } = PLANS[id];
-          const { priceNote, highlights } = PLAN_COPY[id];
+      <Reveal variant="rise">
+        <div className={styles.plans}>
+          {PLAN_IDS.map((id) => {
+            const { name, price } = PLANS[id];
+            const { priceNote, highlights } = PLAN_COPY[id];
 
-          return (
-            <article className={styles.plan} key={id}>
-              <div className={cx(styles.card, styles[id])}>
-                <div className={styles.cardTop}>
-                  <BrandMark />
-                  <small>Since {site.since}</small>
+            return (
+              <article className={styles.plan} key={id}>
+                <div className={cx(styles.card, styles[id])}>
+                  <div className={styles.cardTop}>
+                    <BrandMark />
+                    <small>Since {site.since}</small>
+                  </div>
+                  <div>
+                    <p className={styles.tier}>{name}</p>
+                    <small>{site.name}</small>
+                  </div>
                 </div>
-                <div>
-                  <p className={styles.tier}>{name}</p>
-                  <small>{site.name}</small>
+                <div className={styles.body}>
+                  <h3>{name} Membership</h3>
+                  <p className={styles.price}>
+                    {formatRupees(price)}
+                    <small>{priceNote}</small>
+                  </p>
+                  <ul className={styles.highlights}>
+                    {highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  <ButtonLink
+                    className={styles.choose}
+                    variant={id === 'classic' ? 'outline' : 'solid'}
+                    href="#apply"
+                    onClick={() => selectPlan(id)}
+                  >
+                    Choose {name}
+                  </ButtonLink>
                 </div>
-              </div>
-              <div className={styles.body}>
-                <h3>{name} Membership</h3>
-                <p className={styles.price}>
-                  {formatRupees(price)}
-                  <small>{priceNote}</small>
-                </p>
-                <ul className={styles.highlights}>
-                  {highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-                <ButtonLink
-                  className={styles.choose}
-                  variant={id === 'classic' ? 'outline' : 'solid'}
-                  href="#apply"
-                  onClick={() => selectPlan(id)}
-                >
-                  Choose {name}
-                </ButtonLink>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      </Reveal>
       <p className={styles.difference}>
         The twenty vouchers come to you for {formatRupees(PLANS.privilege.price - PLANS.classic.price)} over the Classic
         price.

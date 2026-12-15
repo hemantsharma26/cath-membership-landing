@@ -25,3 +25,21 @@
   gap: 14px;
   margin-top: 24px;
 }
+
+.dialog[open] {
+  animation: dialog-in 0.35s var(--ease);
+}
+.dialog[open]::backdrop {
+  animation: backdrop-in 0.35s var(--ease);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}

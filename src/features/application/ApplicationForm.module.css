@@ -72,10 +72,21 @@
   border-bottom: 1px solid #b9b2ae;
   border-radius: 0;
 }
+/* the focus line draws across the field */
+.field input,
+.field textarea {
+  background-image: linear-gradient(var(--crimson), var(--crimson));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    background-size 0.4s var(--ease),
+    background-color 0.3s var(--ease);
+}
 .field input:focus,
 .field textarea:focus {
-  background: #eae7e3;
-  border-bottom: 2px solid var(--crimson);
+  background-color: #eae7e3;
+  background-size: 100% 2px;
   outline: 0;
 }
 .field input[type='file'] {

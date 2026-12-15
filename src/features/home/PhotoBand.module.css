@@ -25,3 +25,22 @@
   max-width: 18em;
   font: italic 500 clamp(26px, 3.2vw, 42px) / 1.25 var(--display);
 }
+
+/* The photograph drifts a little slower than the page. Compositor-only, and ignored where unsupported. */
+.band {
+  overflow: hidden;
+}
+@supports (animation-timeline: view()) {
+  .band img {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-6%) scale(1.12);
+  }
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}

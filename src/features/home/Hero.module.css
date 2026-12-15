@@ -62,3 +62,50 @@
     background: linear-gradient(180deg, var(--ink) 0, transparent 18%);
   }
 }
+
+/* entrance, once, on load */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line > span {
+  display: inline-block;
+  animation: line-up 1s var(--ease) both;
+}
+.line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+.enter {
+  animation: enter 0.9s var(--ease) both;
+}
+p.enter:first-child {
+  animation-delay: 0.05s;
+}
+.lead.enter {
+  animation-delay: 0.45s;
+}
+.actions.enter {
+  animation-delay: 0.6s;
+}
+.photo img {
+  animation: settle 2s var(--ease) both;
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}

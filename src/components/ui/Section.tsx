@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '@/lib/cx';
+import { Reveal } from './Reveal';
 import styles from './Section.module.css';
 
 interface SectionProps {
@@ -17,8 +18,16 @@ export function Section({ id, tone = 'paper', className, children }: SectionProp
   );
 }
 
-export function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }) {
-  return <p className={cx(styles.label, onDark && styles.onDark)}>{children}</p>;
+export function Eyebrow({
+  children,
+  onDark,
+  className,
+}: {
+  children: ReactNode;
+  onDark?: boolean;
+  className?: string;
+}) {
+  return <p className={cx(styles.label, onDark && styles.onDark, className)}>{children}</p>;
 }
 
 interface SectionHeadingProps {
@@ -34,9 +43,13 @@ export function SectionHeading({ sectionId, eyebrow, title, intro }: SectionHead
     <div className={styles.head}>
       <div>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 id={`${sectionId}-title`}>{title}</h2>
+        <Reveal variant="mask">
+          <h2 id={`${sectionId}-title`}>{title}</h2>
+        </Reveal>
       </div>
-      <p className={styles.intro}>{intro}</p>
+      <Reveal delay={0.15}>
+        <p className={styles.intro}>{intro}</p>
+      </Reveal>
     </div>
   );
 }

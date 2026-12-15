@@ -8,19 +8,24 @@ export function Hero() {
   return (
     <div className={styles.hero}>
       <div className={styles.copy}>
-        <Eyebrow onDark>
+        <Eyebrow onDark className={styles.enter}>
           Since {site.since} · {site.property}
         </Eyebrow>
         <h1>
-          A table that
-          <br />
-          remembers <em>you.</em>
+          <span className={styles.line}>
+            <span>A table that</span>
+          </span>
+          <span className={styles.line}>
+            <span>
+              remembers <em>you.</em>
+            </span>
+          </span>
         </h1>
-        <p className={styles.lead}>
+        <p className={`${styles.lead} ${styles.enter}`}>
           {site.name} is one of New Delhi&apos;s most enduring food and beverage membership programmes, made for people
           who take their dining seriously.
         </p>
-        <div className={styles.actions}>
+        <div className={`${styles.actions} ${styles.enter}`}>
           <ButtonLink href="#apply">Become a member</ButtonLink>
           <ButtonLink href="#membership" variant="ghost">
             See what&apos;s included

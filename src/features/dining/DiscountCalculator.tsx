@@ -20,8 +20,8 @@ export function DiscountCalculator() {
         ))}
       </div>
       <p className={styles.result} aria-live="polite">
-        <strong>{percent}%</strong>
-        <span>{description}</span>
+        <strong key={`p${selected}`}>{percent}%</strong>
+        <span key={`d${selected}`}>{description}</span>
       </p>
     </>
   );

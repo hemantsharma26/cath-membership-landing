@@ -1,0 +1,28 @@
+.reveal {
+  transition:
+    opacity 0.8s var(--ease) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease) var(--reveal-delay, 0s);
+}
+
+.fade[data-state='hidden'] {
+  opacity: 0;
+}
+
+.rise[data-state='hidden'] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* A line of type slides up out of a slot, like a printed headline being revealed. */
+.mask {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  transition: none;
+}
+.inner {
+  transition: transform 1s var(--ease) var(--reveal-delay, 0s);
+}
+.mask[data-state='hidden'] .inner {
+  transform: translateY(105%);
+}

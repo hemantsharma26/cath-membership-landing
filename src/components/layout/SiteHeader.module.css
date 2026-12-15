@@ -37,14 +37,31 @@
   font-size: 15px;
 }
 .nav a {
+  position: relative;
   padding: 4px 0;
   color: #d9d3d4;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  transition: color 0.3s var(--ease);
+}
+/* the underline draws in from the left and leaves to the right */
+.nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+.nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 .nav a:hover {
   color: #fff;
-  border-color: var(--rose);
 }
 
 @media (max-width: 960px) {

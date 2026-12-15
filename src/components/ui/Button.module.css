@@ -6,48 +6,52 @@
   text-transform: uppercase;
   text-decoration: none;
   color: #fff;
-  background: var(--crimson);
+  background-color: var(--crimson);
+  /* the hover colour wipes in from the left instead of cross-fading */
+  background-image: linear-gradient(var(--wine), var(--wine));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
   border: 1px solid var(--crimson);
   cursor: pointer;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    color 0.2s;
+    background-size 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    color 0.3s var(--ease);
 }
 .button:hover {
-  background: var(--wine);
+  background-size: 100% 100%;
   border-color: var(--wine);
 }
 
 /* for dark backgrounds */
 .ghost {
-  background: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(#ffffff1f, #ffffff1f);
   border-color: #ffffff55;
 }
 .ghost:hover {
-  background: transparent;
   border-color: #fff;
 }
 
 /* for light backgrounds */
 .outline {
   color: var(--ink);
-  background: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(var(--ink), var(--ink));
   border-color: var(--ink);
 }
 .outline:hover {
   color: #fff;
-  background: var(--ink);
   border-color: var(--ink);
 }
 
 .quiet {
   color: var(--ink);
-  background: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(#0000000d, #0000000d);
   border-color: var(--line);
 }
 .quiet:hover {
-  background: transparent;
   border-color: var(--ink);
 }
 

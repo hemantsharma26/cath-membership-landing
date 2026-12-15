@@ -30,7 +30,7 @@ export function VoucherBooklet() {
           </button>
         ))}
       </div>
-      <ul className={styles.ledger}>
+      <ul key={filter} className={styles.ledger}>
         {filterVouchers(VOUCHERS, filter).map((voucher) => (
           <li key={voucher.title}>
             <span className={styles.quantity}>

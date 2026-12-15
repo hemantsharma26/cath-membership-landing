@@ -35,6 +35,9 @@
 .party button:first-child {
   border: 0;
 }
+.party button {
+  transition: background-color 0.25s var(--ease);
+}
 .party button:hover {
   background: #ffffff12;
 }
@@ -88,5 +91,19 @@
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.result strong,
+.result span {
+  animation: figure 0.5s var(--ease) both;
+}
+.result span {
+  animation-delay: 0.06s;
+}
+@keyframes figure {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
