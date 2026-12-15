@@ -1,0 +1,36 @@
+.bar {
+  color: #fff;
+  background: var(--wine);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.list li {
+  padding: 22px 24px;
+  border-left: 1px solid #ffffff2b;
+}
+.list li:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.list strong {
+  display: block;
+  font: 600 36px/1.1 var(--display);
+}
+.list span {
+  font-size: 14px;
+  color: #f1d5da;
+}
+@media (max-width: 700px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .list li {
+    padding: 16px 14px;
+  }
+  .list li:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+}

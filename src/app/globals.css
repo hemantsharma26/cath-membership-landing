@@ -1,0 +1,89 @@
+/* Design tokens and element defaults only. Component styles live beside their components. */
+:root {
+  --ink: #171516;
+  --wine: #942337;
+  --crimson: #bd334e;
+  --rose: #e0687f;
+  --paper: #f3f1ee;
+  --paper-2: #e9e6e2;
+  --white: #fbfaf8;
+  --text: #2b2728;
+  --muted: #6f6769;
+  --line: #d6d0cb;
+
+  --display: var(--f-display), 'Hoefler Text', Georgia, serif;
+  --body: var(--f-body), 'Gill Sans', system-ui, sans-serif;
+  --script: var(--f-script), 'Snell Roundhand', cursive;
+
+  --page: 1180px;
+  --pad: clamp(20px, 5vw, 72px);
+  --header-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: var(--body);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.7;
+  font-variant-numeric: lining-nums;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.06;
+}
+
+h2 {
+  font-size: clamp(40px, 5vw, 66px);
+  letter-spacing: -0.008em;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 5px;
+  accent-color: var(--wine);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}

@@ -1,0 +1,27 @@
+.band {
+  position: relative;
+  height: clamp(360px, 62vw, 640px);
+  background: var(--ink);
+}
+.band img {
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(23, 21, 22, 0.85), transparent 48%);
+}
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: 36px;
+  left: 0;
+  z-index: 1;
+  color: #fff;
+}
+.caption p {
+  max-width: 18em;
+  font: italic 500 clamp(26px, 3.2vw, 42px) / 1.25 var(--display);
+}

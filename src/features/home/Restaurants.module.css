@@ -1,0 +1,27 @@
+.restaurants {
+  padding: clamp(56px, 7vw, 92px) 0;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(165deg, #c8405a 0%, #a62b43 55%, #85192e 100%);
+}
+.restaurants h2 {
+  margin-bottom: 44px;
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 26px clamp(32px, 6vw, 80px);
+}
+.serif {
+  font: 600 34px var(--display);
+}
+.script {
+  font: 400 46px var(--script);
+}
+.caps {
+  font: 300 19px var(--body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,92 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 88px);
+}
+.column {
+  padding-top: 26px;
+  border-top: 2px solid var(--crimson);
+}
+.column h3 {
+  margin-bottom: 6px;
+  font-size: 34px;
+}
+.hint {
+  font-size: 15px;
+  color: #bdb6b8;
+}
+
+.party {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 28px 0 8px;
+  border: 1px solid #ffffff30;
+}
+.party button {
+  padding: 16px 0;
+  font: 600 28px var(--display);
+  font-variant-numeric: lining-nums;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid #ffffff30;
+  cursor: pointer;
+}
+.party button:first-child {
+  border: 0;
+}
+.party button:hover {
+  background: #ffffff12;
+}
+.party button[aria-pressed='true'] {
+  background: var(--crimson);
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 18px;
+  margin: 24px 0 8px;
+}
+.result strong {
+  font: 500 clamp(100px, 12vw, 168px) / 0.95 var(--display);
+  color: var(--rose);
+  font-variant-numeric: lining-nums;
+}
+.result span {
+  font: italic 500 27px var(--display);
+}
+.fine {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #9d9597;
+}
+
+.rates {
+  margin-top: 22px;
+}
+.rates div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff1f;
+}
+.rates dt small {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #9d9597;
+}
+.rates dd {
+  margin-left: auto;
+  font: 600 32px var(--display);
+  color: var(--rose);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
