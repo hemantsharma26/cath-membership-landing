@@ -134,3 +134,22 @@
     font-size: 18px;
   }
 }
+
+/* phones: each card panel runs to the screen edges, like the form below */
+@media (max-width: 600px) {
+  .plans {
+    gap: 14px;
+    max-width: none;
+    margin: 0 calc(var(--pad) * -1);
+  }
+  .plan {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .card {
+    margin: var(--pad) var(--pad) 0;
+  }
+  .body {
+    padding: 20px var(--pad) 24px;
+  }
+}

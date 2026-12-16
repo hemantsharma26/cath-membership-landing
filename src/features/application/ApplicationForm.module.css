@@ -90,10 +90,6 @@
   background-size: 100% 2px;
   outline: 0;
 }
-.field input[type='file'] {
-  padding: 9px;
-  font-size: 16px;
-}
 .field [aria-invalid='true'] {
   background: #f6e3e6;
   border-bottom: 2px solid var(--crimson);
@@ -220,9 +216,21 @@ legend + .subheading {
     font-size: 15px;
     line-height: 1.5;
   }
+  /* the form runs to the edges and straight into the footer */
+  .section {
+    padding-bottom: 0;
+  }
   .form {
     margin: 0 calc(var(--pad) * -1);
-    padding: 26px var(--pad) 30px;
+    padding: 26px var(--pad) 24px;
+  }
+  /* no reserved space under the button until there is an error to show */
+  .status {
+    min-height: 0;
+    margin-top: 0;
+  }
+  .status:not(:empty) {
+    margin-top: 12px;
   }
   .fieldset {
     margin-bottom: 30px;

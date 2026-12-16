@@ -1,6 +1,7 @@
 import type { ApplicationErrors } from '@/domain/application';
 import { cx } from '@/lib/cx';
 import { Checkbox, TextAreaField, TextField } from './controls';
+import { PhotoField } from './PhotoField';
 import styles from './ApplicationForm.module.css';
 
 const INTERESTS = ['Travel', 'Thinktank', 'Music', 'Literature'] as const;
@@ -26,8 +27,8 @@ export function PersonalDetailsFieldset({ errors }: { errors: ApplicationErrors 
           autoComplete="street-address"
           error={errors.address}
         />
-        <TextField label="GST number (optional)" name="gst" />
-        <TextField label="Passport size photo" name="photo" type="file" accept="image/*" />
+        <TextField fullWidth label="GST number (optional)" name="gst" />
+        <PhotoField className={styles.full} />
       </div>
       <p className={styles.subheading}>Interests</p>
       <div className={styles.checks}>

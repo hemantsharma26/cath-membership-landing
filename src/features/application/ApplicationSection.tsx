@@ -21,7 +21,7 @@ export function ApplicationSection() {
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <Section id="apply">
+    <Section id="apply" className={styles.section}>
       <div className={styles.layout}>
         <aside className={styles.aside}>
           <Eyebrow>Application form</Eyebrow>
