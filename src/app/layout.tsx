@@ -1,17 +1,12 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Jost, Parisienne } from 'next/font/google';
+import { Parisienne, Source_Sans_3 } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { site } from '@/config/site';
 import './globals.css';
 
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--f-display',
-});
-const body = Jost({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--f-body' });
+// The printed membership form is set in a Myriad-style sans; Source Sans 3 is its closest open-licence match.
+const sans = Source_Sans_3({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-sans' });
 const script = Parisienne({ subsets: ['latin'], weight: '400', variable: '--f-script' });
 
 export const metadata: Metadata = {
@@ -21,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${script.variable}`}>
+    <html lang="en" className={`${sans.variable} ${script.variable}`}>
       <body>
         <SmoothScroll />
         {children}

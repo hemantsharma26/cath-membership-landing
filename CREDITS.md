@@ -8,7 +8,7 @@ Photographs, both from [Pexels](https://www.pexels.com) under the [Pexels Licens
 
 They are stock images, not pictures of Hyatt Regency Delhi, and the people shown have no connection to Club At The Hyatt.
 
-Fonts (loaded through `next/font`, SIL Open Font License): Cormorant Garamond, Jost, Parisienne.
+Fonts (loaded through `next/font`, SIL Open Font License): Source Sans 3 (the closest open match to the Myriad-style type on the printed form), Parisienne.
 
 Prices, offers, contact details and the Instagram QR code are taken from the printed CATH membership form.
 Club At The Hyatt and Hyatt Regency are trademarks of their owners.
