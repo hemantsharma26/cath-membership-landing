@@ -107,3 +107,12 @@
     transform: translateY(14px);
   }
 }
+
+.party button:active {
+  transform: scale(0.92);
+}
+.party button {
+  transition:
+    background-color 0.25s var(--ease),
+    transform 0.2s var(--ease);
+}

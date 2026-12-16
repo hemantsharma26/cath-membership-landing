@@ -1,8 +1,12 @@
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-block;
-  padding: 16px 26px;
+  padding: 16px 32px;
   font: 600 14px/1 var(--body);
   letter-spacing: 0.14em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   color: #fff;
@@ -13,14 +17,76 @@
   background-size: 0% 100%;
   border: 1px solid var(--crimson);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-size 0.4s var(--ease),
     border-color 0.4s var(--ease),
-    color 0.3s var(--ease);
+    color 0.3s var(--ease),
+    padding 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    transform 0.2s var(--ease);
 }
-.button:hover {
-  background-size: 100% 100%;
-  border-color: var(--wine);
+
+/* a band of light that crosses the button once */
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, #ffffff59, transparent);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+/* the arrow waits off to the right; the label makes room for it, so the button never changes width */
+.button::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translate(-10px, -50%);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.button:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.button:focus-visible {
+  padding-right: 40px;
+  padding-left: 24px;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    padding-right: 40px;
+    padding-left: 24px;
+    background-size: 100% 100%;
+    border-color: var(--wine);
+    box-shadow: 0 14px 24px -14px #000a;
+    transform: translateY(-3px);
+  }
+  .button:hover::before {
+    transition: transform 0.75s var(--ease);
+    transform: translateX(260%);
+  }
+  .button:hover::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* pressed: it goes down, on touch screens too */
+.button:active {
+  box-shadow: 0 4px 10px -8px #000a;
+  transform: translateY(0) scale(0.96);
 }
 
 /* for dark backgrounds */
@@ -28,9 +94,6 @@
   background-color: transparent;
   background-image: linear-gradient(#ffffff1f, #ffffff1f);
   border-color: #ffffff55;
-}
-.ghost:hover {
-  border-color: #fff;
 }
 
 /* for light backgrounds */
@@ -40,10 +103,6 @@
   background-image: linear-gradient(var(--ink), var(--ink));
   border-color: var(--ink);
 }
-.outline:hover {
-  color: #fff;
-  border-color: var(--ink);
-}
 
 .quiet {
   color: var(--ink);
@@ -51,8 +110,21 @@
   background-image: linear-gradient(#0000000d, #0000000d);
   border-color: var(--line);
 }
-.quiet:hover {
-  border-color: var(--ink);
+.quiet::before {
+  background: linear-gradient(100deg, transparent, #00000012, transparent);
+}
+
+@media (hover: hover) {
+  .ghost:hover {
+    border-color: #fff;
+  }
+  .outline:hover {
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .quiet:hover {
+    border-color: var(--ink);
+  }
 }
 
 .compact {
@@ -62,9 +134,22 @@
   padding: 12px 18px;
   white-space: nowrap;
 }
+/* too small for an arrow: it keeps the lift and the light */
+.compact::after {
+  display: none;
+}
+@media (hover: hover) {
+  .compact.compact:hover {
+    padding: 12px 18px;
+  }
+}
+.compact.compact:focus-visible {
+  padding: 12px 18px;
+}
 
 @media (max-width: 700px) {
-  .compact {
+  .compact,
+  .compact.compact:focus-visible {
     padding: 10px 12px;
     font-size: 12px;
   }

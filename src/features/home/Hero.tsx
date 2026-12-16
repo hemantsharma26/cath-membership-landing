@@ -26,7 +26,9 @@ export function Hero() {
           who take their dining seriously.
         </p>
         <div className={`${styles.actions} ${styles.enter}`}>
-          <ButtonLink href="#apply">Become a member</ButtonLink>
+          <ButtonLink href="#apply" className={styles.invite}>
+            Become a member
+          </ButtonLink>
           <ButtonLink href="#membership" variant="ghost">
             See what&apos;s included
           </ButtonLink>

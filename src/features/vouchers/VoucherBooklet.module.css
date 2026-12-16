@@ -88,3 +88,7 @@
   min-height: 44px;
   min-width: 44px;
 }
+
+.filters button:active {
+  transform: scale(0.95);
+}

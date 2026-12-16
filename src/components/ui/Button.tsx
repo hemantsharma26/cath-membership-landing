@@ -19,7 +19,7 @@ export function ButtonLink({
   className,
   ...props
 }: StyleProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return <a className={buttonClass({ variant, compact }, className)} {...props} />;
+  return <a className={buttonClass({ variant, compact }, className)} data-ripple {...props} />;
 }
 
 export function Button({
@@ -29,5 +29,5 @@ export function Button({
   type = 'button',
   ...props
 }: StyleProps & ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type={type} className={buttonClass({ variant, compact }, className)} {...props} />;
+  return <button type={type} className={buttonClass({ variant, compact }, className)} data-ripple {...props} />;
 }

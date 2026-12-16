@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Source_Sans_3 } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { ButtonRipple } from '@/components/ui/ButtonRipple';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { site } from '@/config/site';
 import './globals.css';
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sans.variable}`}>
       <body>
         <SmoothScroll />
+        <ButtonRipple />
         {children}
       </body>
     </html>
