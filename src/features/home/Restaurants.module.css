@@ -7,29 +7,30 @@
 .restaurants h2 {
   margin-bottom: 44px;
 }
+/* the same three rows as the printed form: three, two, three */
 .names {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: center;
-  gap: 26px clamp(32px, 6vw, 80px);
+  justify-items: center;
+  gap: clamp(28px, 5vw, 56px) 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  container-type: inline-size;
 }
-.serif {
-  font: 600 34px var(--display);
-}
-.script {
-  font: 400 46px var(--script);
-}
-.caps {
-  font: 300 19px var(--body);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
 .names li {
+  grid-column: span 2;
   transition:
     transform 0.4s var(--ease),
     opacity 0.4s var(--ease);
+}
+.names li:nth-child(5) {
+  grid-column: span 4;
+}
+.names img {
+  width: calc(var(--print) * 100cqw / 1450);
+  max-width: 100%;
+  height: auto;
 }
 .names:hover li {
   opacity: 0.55;
@@ -37,4 +38,19 @@
 .names li:hover {
   opacity: 1;
   transform: translateY(-3px);
+}
+
+/* phones: two to a row, drawn larger so the small lettering stays readable */
+@media (max-width: 600px) {
+  .names li,
+  .names li:nth-child(5) {
+    grid-column: span 3;
+  }
+  .names li:nth-child(5),
+  .names li:last-child {
+    grid-column: 1 / -1;
+  }
+  .names img {
+    width: calc(var(--print) * 100cqw / 900);
+  }
 }

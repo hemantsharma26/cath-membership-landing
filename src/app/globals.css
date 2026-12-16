@@ -13,7 +13,6 @@
 
   --display: var(--f-sans), 'Myriad Pro', system-ui, sans-serif;
   --body: var(--display);
-  --script: var(--f-script), 'Snell Roundhand', cursive;
 
   --page: 1180px;
   --pad: clamp(20px, 5vw, 72px);
