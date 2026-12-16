@@ -24,7 +24,9 @@ export function MembershipFieldset({ planId, onPlanChange, withSpouseCard, onSpo
             <input type="radio" name="plan" value={id} checked={planId === id} onChange={() => onPlanChange(id)} />
             <span>
               <strong>
-                {PLANS[id].name} · {formatRupees(PLANS[id].price)}
+                {PLANS[id].name}
+                <span className={styles.dot}> · </span>
+                <span className={styles.choicePrice}>{formatRupees(PLANS[id].price)}</span>
               </strong>
               <small>{PLAN_COPY[id].formNote}</small>
             </span>
