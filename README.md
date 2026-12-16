@@ -48,7 +48,8 @@ See [CREDITS.md](CREDITS.md) for photo sources and licences.
 ## Online payment (CCAvenue)
 
 The review dialog has a **Pay** button that opens CCAvenue's iFrame checkout. It is off until the three
-merchant credentials in `.env.example` are set; without them the dialog says so and takes no payment.
+merchant credentials in `.env.example` are set. Until then it opens a screen marked **Test mode** that
+rehearses the step without asking for any payment details or taking money.
 
 - Use the merchant account of the business that sells the membership (the hotel's own).
 - CCAvenue must enable iFrame integration for the account and whitelist the site's domain and server IP.

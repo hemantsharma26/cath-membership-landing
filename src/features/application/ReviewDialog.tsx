@@ -35,7 +35,7 @@ export function ReviewDialog({ application, onClose }: Props) {
   return (
     <dialog
       ref={ref}
-      className={cx(styles.dialog, checkout.step === 'paying' && styles.paying)}
+      className={cx(styles.dialog, (checkout.step === 'paying' || checkout.step === 'unavailable') && styles.paying)}
       onClose={close}
       aria-labelledby="review-title"
       data-lenis-prevent

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/Button';
-import { site } from '@/config/site';
 import { formatRupees } from '@/lib/format';
+import { TestCheckout } from './TestCheckout';
 import type { Checkout } from './useCheckout';
 import styles from './CheckoutPanel.module.css';
 
@@ -40,15 +40,13 @@ export function CheckoutPanel({ checkout, amount, onBack }: Props) {
     );
   }
 
+  // no merchant account yet: rehearse the step instead, clearly marked as a test
+  if (checkout.step === 'unavailable') return <TestCheckout amount={amount} onClose={onBack} />;
+
   const [title, text] =
     checkout.step === 'done'
       ? OUTCOMES[checkout.result.status]
-      : checkout.step === 'unavailable'
-        ? [
-            'Online payment is not switched on yet.',
-            `The CCAvenue window opens here once the club's merchant account is connected. Until then, call ${site.phones[0].label}.`,
-          ]
-        : ['We could not start the payment.', 'Please check your connection and try again.'];
+      : ['We could not start the payment.', 'Please check your connection and try again.'];
 
   return (
     <div role="status">
