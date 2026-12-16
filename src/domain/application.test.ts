@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { composeEnquiry, validateApplication, whatsappLink, type Application } from './application';
+import {
+  composeEnquiry,
+  validateApplication,
+  whatsappLink,
+  type Application,
+  isEmailAddress,
+  isMobileNumber,
+} from './application';
 
 const valid: Application = {
   plan: 'classic',
@@ -55,5 +62,22 @@ describe('enquiry', () => {
 
   it('is URL encoded for WhatsApp', () => {
     expect(whatsappLink('91', 'a b&c')).toBe('https://wa.me/91?text=a%20b%26c');
+  });
+});
+
+describe('mobile and e-mail', () => {
+  it.each(['98765 43210', '+91 98765 43210', '09876543210', '+44 20 7946 0958'])('accepts %s', (value) => {
+    expect(isMobileNumber(value)).toBe(true);
+  });
+
+  it.each(['12345 67890', '98765', '987654321012', 'abcdefghij', '+91 12345 67890'])('rejects %s', (value) => {
+    expect(isMobileNumber(value)).toBe(false);
+  });
+
+  it('wants a real looking address', () => {
+    expect(isEmailAddress('a.rao+club@example.co.in')).toBe(true);
+    for (const value of ['a@b', 'a@@b.com', 'a..b@c.com', 'name@domain.c', ' ']) {
+      expect(isEmailAddress(value)).toBe(false);
+    }
   });
 });

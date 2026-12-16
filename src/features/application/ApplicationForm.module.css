@@ -323,3 +323,13 @@ legend + .subheading {
     min-height: 52px;
   }
 }
+
+.reveal {
+  animation: reveal-field 0.3s var(--ease) both;
+}
+@keyframes reveal-field {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

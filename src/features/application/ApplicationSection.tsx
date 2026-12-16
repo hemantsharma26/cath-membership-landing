@@ -17,8 +17,11 @@ import styles from './ApplicationForm.module.css';
 export function ApplicationSection() {
   const { planId, selectPlan } = usePlanSelection();
   const [review, setReview] = useState<Application | null>(null);
-  const { withSpouseCard, setWithSpouseCard, errors, handleSubmit } = useApplicationForm(planId, setReview);
-  const hasErrors = Object.keys(errors).length > 0;
+  const { withSpouseCard, setWithSpouseCard, errors, handleSubmit, handleBlur, handleChange } = useApplicationForm(
+    planId,
+    setReview,
+  );
+  const hasErrors = Object.values(errors).some(Boolean);
 
   return (
     <Section id="apply" className={styles.section}>
@@ -40,7 +43,7 @@ export function ApplicationSection() {
         </aside>
 
         <Reveal variant="rise">
-          <form className={styles.form} noValidate onSubmit={handleSubmit}>
+          <form className={styles.form} noValidate onSubmit={handleSubmit} onBlur={handleBlur} onChange={handleChange}>
             <MembershipFieldset
               planId={planId}
               onPlanChange={selectPlan}
@@ -62,7 +65,7 @@ export function ApplicationSection() {
             <Button type="submit">Review and send</Button>
             <p className={styles.status} role="alert">
               {hasErrors &&
-                (errors.acceptedTerms && Object.keys(errors).length === 1
+                (errors.acceptedTerms && Object.values(errors).filter(Boolean).length === 1
                   ? errors.acceptedTerms
                   : 'Please complete the highlighted fields.')}
             </p>

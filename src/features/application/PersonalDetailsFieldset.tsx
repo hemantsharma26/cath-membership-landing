@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from 'react';
 import type { ApplicationErrors } from '@/domain/application';
 import { cx } from '@/lib/cx';
 import { Checkbox, TextAreaField, TextField } from './controls';
@@ -6,7 +7,16 @@ import styles from './ApplicationForm.module.css';
 
 const INTERESTS = ['Travel', 'Thinktank', 'Music', 'Literature'] as const;
 
+/** Keeps letters and symbols out of the mobile field as they are typed or pasted. */
+const onlyPhoneCharacters = (event: FormEvent<HTMLInputElement>) => {
+  const input = event.currentTarget;
+  const cleaned = input.value.replace(/[^\d+\s()-]/g, '');
+  if (cleaned !== input.value) input.value = cleaned;
+};
+
 export function PersonalDetailsFieldset({ errors }: { errors: ApplicationErrors }) {
+  const [hasOther, setHasOther] = useState(false);
+
   return (
     <fieldset className={styles.fieldset}>
       <legend>Personal details</legend>
@@ -17,8 +27,26 @@ export function PersonalDetailsFieldset({ errors }: { errors: ApplicationErrors 
         <TextField label="Spouse's name (if married)" name="spouseName" />
         <TextField label="Occupation" name="occupation" error={errors.occupation} />
         <TextField label="Nationality" name="nationality" error={errors.nationality} />
-        <TextField label="Mobile" name="mobile" type="tel" autoComplete="tel" error={errors.mobile} />
-        <TextField fullWidth label="E-mail" name="email" type="email" autoComplete="email" error={errors.email} />
+        <TextField
+          label="Mobile"
+          name="mobile"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          maxLength={18}
+          placeholder="98765 43210"
+          onInput={onlyPhoneCharacters}
+          error={errors.mobile}
+        />
+        <TextField
+          fullWidth
+          label="E-mail"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@example.com"
+          error={errors.email}
+        />
         <TextAreaField
           fullWidth
           label="Address"
@@ -37,9 +65,28 @@ export function PersonalDetailsFieldset({ errors }: { errors: ApplicationErrors 
             {interest}
           </Checkbox>
         ))}
+        <Checkbox
+          name="hasOtherInterest"
+          checked={hasOther}
+          onChange={(event) => setHasOther(event.target.checked)}
+          aria-controls="other-interest"
+        >
+          Other
+        </Checkbox>
       </div>
-      <div className={cx(styles.fields, styles.spaced)}>
-        <TextField fullWidth label="Others" name="otherInterests" />
+      <div id="other-interest">
+        {hasOther && (
+          <div className={cx(styles.fields, styles.spaced, styles.reveal)}>
+            <TextField
+              fullWidth
+              autoFocus
+              label="Your other interest"
+              name="otherInterests"
+              maxLength={80}
+              error={errors.otherInterests}
+            />
+          </div>
+        )}
       </div>
     </fieldset>
   );
