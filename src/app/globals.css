@@ -82,6 +82,13 @@ input[type='radio'] {
   outline-offset: 3px;
 }
 
+/* a sticky bar should not eat a sideways phone */
+@media (max-height: 540px) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
 .container {
   max-width: var(--page);
   margin: 0 auto;

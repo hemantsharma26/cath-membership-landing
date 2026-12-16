@@ -56,7 +56,11 @@
 }
 
 .compact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 12px 18px;
+  white-space: nowrap;
 }
 
 @media (max-width: 700px) {

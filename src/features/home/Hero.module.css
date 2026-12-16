@@ -1,6 +1,7 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  /* the copy column follows the page grid, so wide monitors never squeeze the headline */
+  grid-template-columns: max(48%, calc((100vw - var(--page)) / 2 + var(--pad) + 560px)) minmax(0, 1fr);
   min-height: min(760px, calc(100svh - var(--header-height)));
   color: var(--white);
   background: var(--ink);
@@ -54,12 +55,53 @@
   .copy {
     padding: 56px var(--pad);
   }
+  .copy h1 {
+    font-size: clamp(42px, 11vw, 68px);
+  }
+  .lead {
+    font-size: 17px;
+  }
   .photo {
     aspect-ratio: 4 / 3;
     min-height: 0;
+    max-height: 70svh;
+    width: 100%;
   }
   .photo::after {
     background: linear-gradient(180deg, var(--ink) 0, transparent 18%);
+  }
+}
+
+@media (max-width: 420px) {
+  .actions > a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+/* a phone turned sideways keeps the two columns, sized to the short screen */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .copy {
+    padding: 28px 24px 28px var(--pad);
+  }
+  .copy h1 {
+    margin: 6px 0 14px;
+    font-size: 40px;
+  }
+  .lead {
+    font-size: 15px;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .photo {
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .photo::after {
+    background: linear-gradient(90deg, var(--ink) 0, transparent 22%);
   }
 }
 
@@ -72,6 +114,7 @@
 }
 .line > span {
   display: inline-block;
+  white-space: nowrap;
   animation: line-up 1s var(--ease) both;
 }
 .line:nth-child(2) > span {

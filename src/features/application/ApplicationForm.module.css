@@ -63,6 +63,7 @@
 .field textarea {
   display: block;
   width: 100%;
+  min-height: 48px;
   margin-top: 6px;
   padding: 11px 12px;
   font: 400 17px var(--body);
@@ -91,7 +92,7 @@
 }
 .field input[type='file'] {
   padding: 9px;
-  font-size: 15px;
+  font-size: 16px;
 }
 .field [aria-invalid='true'] {
   background: #f6e3e6;
@@ -185,6 +186,16 @@ legend + .subheading {
   color: var(--crimson);
 }
 
+/* fingers need more room than a mouse pointer */
+@media (pointer: coarse) {
+  .checks {
+    gap: 0 26px;
+  }
+  .checks label,
+  .consent {
+    padding: 8px 0;
+  }
+}
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;

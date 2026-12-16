@@ -31,9 +31,11 @@
   overflow: hidden;
 }
 @supports (animation-timeline: view()) {
-  .band img {
-    animation: drift linear both;
-    animation-timeline: view();
+  @media (prefers-reduced-motion: no-preference) {
+    .band img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
   }
 }
 @keyframes drift {
