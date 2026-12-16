@@ -5,7 +5,10 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { site } from '@/config/site';
 import { composeEnquiry, describeMembership, mailtoLink, whatsappLink, type Application } from '@/domain/application';
 import { membershipTotal } from '@/domain/membership';
+import { cx } from '@/lib/cx';
 import { formatRupees } from '@/lib/format';
+import { CheckoutPanel } from '@/features/payment/CheckoutPanel';
+import { useCheckout } from '@/features/payment/useCheckout';
 import styles from './ReviewDialog.module.css';
 
 interface Props {
@@ -15,6 +18,7 @@ interface Props {
 
 export function ReviewDialog({ application, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { checkout, start, reset } = useCheckout();
 
   useEffect(() => {
     if (application) ref.current?.showModal();
@@ -22,10 +26,22 @@ export function ReviewDialog({ application, onClose }: Props) {
   }, [application]);
 
   const message = application ? composeEnquiry(application) : '';
+  const total = application ? membershipTotal(application.plan, application.withSpouseCard) : 0;
+  const close = () => {
+    reset();
+    onClose();
+  };
 
   return (
-    <dialog ref={ref} className={styles.dialog} onClose={onClose} aria-labelledby="review-title" data-lenis-prevent>
-      {application && (
+    <dialog
+      ref={ref}
+      className={cx(styles.dialog, checkout.step === 'paying' && styles.paying)}
+      onClose={close}
+      aria-labelledby="review-title"
+      data-lenis-prevent
+    >
+      {application && checkout.step !== 'idle' && <CheckoutPanel checkout={checkout} amount={total} onBack={reset} />}
+      {application && checkout.step === 'idle' && (
         <>
           <h3 id="review-title">Almost there.</h3>
           <p>
@@ -34,16 +50,22 @@ export function ReviewDialog({ application, onClose }: Props) {
             {formatRupees(membershipTotal(application.plan, application.withSpouseCard))}.
           </p>
           <p className={styles.hint}>
-            Send your request to the club desk. Please carry a passport size photo when you meet them.
+            Pay online through CCAvenue, or send your request to the club desk. Please carry a passport size photo.
           </p>
           <div className={styles.actions}>
-            <ButtonLink href={whatsappLink(site.whatsapp, message)} target="_blank" rel="noopener noreferrer">
+            <Button onClick={() => start(application)}>Pay {formatRupees(total)}</Button>
+            <ButtonLink
+              variant="quiet"
+              href={whatsappLink(site.whatsapp, message)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Send on WhatsApp
             </ButtonLink>
             <ButtonLink variant="quiet" href={mailtoLink(site.email, 'CATH membership application', message)}>
               Send e-mail
             </ButtonLink>
-            <Button variant="quiet" onClick={onClose}>
+            <Button variant="quiet" onClick={close}>
               Edit form
             </Button>
           </div>

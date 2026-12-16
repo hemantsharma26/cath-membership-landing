@@ -43,3 +43,24 @@
     opacity: 0;
   }
 }
+
+/* the checkout needs the room: the gateway's own page sits in the frame */
+.paying {
+  max-width: 640px;
+  max-height: calc(100svh - 24px);
+  padding: 0;
+}
+@media (max-width: 600px) {
+  .dialog {
+    padding: 24px 20px;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .paying {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+}

@@ -13,3 +13,12 @@ services:
         value: 22
       - key: NODE_OPTIONS
         value: --max-old-space-size=400
+      # CCAvenue merchant credentials: entered in the Render dashboard, never stored in the repository
+      - key: CCAVENUE_MERCHANT_ID
+        sync: false
+      - key: CCAVENUE_ACCESS_CODE
+        sync: false
+      - key: CCAVENUE_WORKING_KEY
+        sync: false
+      - key: CCAVENUE_ENV
+        value: test

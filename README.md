@@ -29,7 +29,7 @@ To change a price, edit `src/domain/membership.ts`. To change a voucher, edit `s
 
 ## Not built yet
 
-- No backend. The form opens WhatsApp or e-mail with the enquiry pre-filled; nothing is stored and no payment is taken.
+- No database. The form opens WhatsApp or e-mail with the enquiry pre-filled; nothing is stored. Online payment is off until CCAvenue credentials are set (below).
 - The passport photo, interests and update preferences are shown on the form but not sent with the enquiry.
 - Photos are Pexels stock (5086620, 5086616), not pictures of Hyatt Regency Delhi.
 
@@ -44,3 +44,14 @@ GitHub Actions (`.github/workflows/ci.yml`) runs format check, lint, type-check,
 ## Credits
 
 See [CREDITS.md](CREDITS.md) for photo sources and licences.
+
+## Online payment (CCAvenue)
+
+The review dialog has a **Pay** button that opens CCAvenue's iFrame checkout. It is off until the three
+merchant credentials in `.env.example` are set; without them the dialog says so and takes no payment.
+
+- Use the merchant account of the business that sells the membership (the hotel's own).
+- CCAvenue must enable iFrame integration for the account and whitelist the site's domain and server IP.
+- The encryption follows the classic integration kit (AES-128-CBC). Compare `src/server/ccavenue.ts` with
+  the kit downloaded for your account before going live.
+- There is no database: reconcile payments in the CCAvenue dashboard. The plan is sent as `merchant_param`.
